@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.10.2] — 2026-12-23
+
+- **Fixed: Silver Eagle Resonance let a critical hit double the sword's own dice** in two cases: on dnd5e 6.1 and later, where the chain moves to a separate damage card; and in *Separate damage card* mode on any version, when the player pressed **Critical Hit** in the damage dialog. In the 6.1 case only the weapon's own dice lose the doubling: a smite in the same attack keeps its critical dice.
+- The notice about an untested dnd5e version said the rule "stays off". It doesn't: it rolls the chain on a separate card. The text says so now, in both languages.
+
 ## [0.10.1] — 2026-11-06
 
 - **Light presets retuned: flames look like fire.** Torches, candles, lamps, lanterns, *Continual Flame* and *Produce Flame* have a warm amber colour at about twice the colour intensity and a flicker you can see (a torch: `#FF9A3C`, colour intensity .5, Flickering 4/5 instead of a muted `#B87538` at .2 with 2/2, which read as a still white light on a dark night map). The spectral lights are a clearer violet, *Light* and *Daylight* a warmer white. This applies to token presets, scene presets and the carried-item profiles. The look now also scales the flicker; **Balanced** is the preset as written and the new default (Gentle is softer, Vivid stronger). Lights and items set up before keep their saved values: give them the preset again (items: *Remove*, then *Profile every recognised light*).

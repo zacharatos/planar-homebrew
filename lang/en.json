@@ -438,7 +438,7 @@
       "ResonanceCap": "{item}: resonance reached its safety limit.",
       "ResonanceFailed": "{item}: resonance could not run; the GM should check the console.",
       "ResonanceSkipped": "{item}: resonance skipped ({status}); the damage roll was left as it was.",
-      "SystemUntested": "Planar Homebrew was built for dnd5e 6.0.x; this world runs {version}. Silver Eagle Resonance stays off until you test it.",
+      "SystemUntested": "Planar Homebrew was built for dnd5e 6.0.x; this world runs {version}. Silver Eagle Resonance rolls its chain on a separate damage card there; test it before a session.",
       "NoSlotSeen": "{name}: the spell was cast but no spell slot went down; check the sheet."
     },
     "Preset": {

@@ -175,3 +175,27 @@ test('separate mode (the tested macro): no crit doubling for this attack; matchi
   assert.equal(built.length,1,'no chain without doubles');
   assert.equal(baseDiceFromRolls([{options:{type:'radiant'},dice:[die([3,3])]},{options:{type:'slashing'},dice:[die([5,1])]}],6,'slashing').join(),'5,1','smite dice are not the weapon dice');
 });
+
+test('no crit doubling of the weapon dice when the chain falls back to a separate card, or when the dialog says Critical Hit',async()=>{
+  const {registerResonanceAutomation}=await import('../scripts/rules/resonance.mjs');
+  const hooks={};
+  globalThis.Hooks={on:(n,f)=>{(hooks[n]??=[]).push(f);}};
+  globalThis.game={user:{isGM:true},release:{generation:14},system:{version:'6.1.2'}};
+  let mode='inline';
+  const item={name:'Silver Eagle Greatsword',getFlag:()=>({enabled:true,faces:6,maxExtra:100,damageType:'slashing',mode})};
+  const activity={type:'attack',id:'ATK',item};
+  registerResonanceAutomation(()=>{});
+  // What dnd5e does for every part, from the dialog (after its Critical Hit button) or without it.
+  const build=(base,subject=activity)=>{
+    const part={...(base?{base:true}:{}),options:{isCritical:true}};
+    for(const f of hooks['dnd5e.postBuildDamageRollConfig'])f({subject},part,0);
+    return part.options.isCritical;
+  };
+  assert.equal(build(true),false,'6.1: the sword is not doubled');
+  assert.equal(build(false),true,'6.1: a smite keeps its critical dice');
+  game.system.version='6.0.5';
+  assert.equal(build(true),true,'6.0 inline: injectResonance removes the extra dice itself');
+  mode='separate';
+  assert.equal(build(true),false,'separate mode: the Critical Hit button does not bring the doubling back');
+  assert.equal(build(true,{type:'attack',id:'X',item:{getFlag:()=>null}}),true,'other weapons are untouched');
+});

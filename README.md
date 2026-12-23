@@ -20,7 +20,7 @@ In Foundry: **Add-on Modules → Install Module**, paste this **Manifest URL**, 
 https://github.com/zacharatos/planar-homebrew/releases/latest/download/module.json
 ```
 
-Updates come from the same screen when a new release is tagged. Needs Foundry V14 and dnd5e 6.0.x. Works best with Planar Glitch (recommended in the manifest).
+Updates come from the same screen when a new release is tagged. Needs Foundry V14 and dnd5e 6.0.x (on 6.1 and later Silver Eagle Resonance uses its separate damage card; not yet tested there in a live world). Works best with Planar Glitch (recommended in the manifest).
 
 **Where to find it:** the **Planar Homebrew** group of the scene controls (left toolbar; a submenu like Tokens): *Planar Homebrew* (GM manager), *Scene lights* (GM), *Portable lights* (everyone) and *Bound companions* (players who own a hero with a companion, and the GM). The world setting *Own toolbar group* off puts them under Tokens instead. The same windows are under **Game Settings → Configure Settings → Planar Homebrew**.
 

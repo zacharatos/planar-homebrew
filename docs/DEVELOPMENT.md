@@ -55,6 +55,7 @@ When you add a feature: pure logic in `scripts/core/` with a test, Foundry code 
 - [ ] Critical hit: the weapon's own dice are not doubled; a Divine Smite's dice still are.
 - [ ] Graze alone doesn't chain. Apply damage once and check resistances on the target.
 - [ ] *How the chain is rolled: separate card*: matching dice post a second damage card "chaining dice (4, 4)" with `1d6x=4`; a crit doesn't double the sword's dice; apply both cards.
+- [ ] The same with the **Critical Hit** button of the damage dialog: still 2d6 for the sword. On dnd5e 6.1+, repeat it with the *inline* setting: a separate chain card, the sword at 2d6, a smite with its critical dice.
 - [ ] **Great Weapon Fighting**: note whether a 1 or 2 shows as 3 before the doubles check (house rule R2 says check the doubles *before* GWF; see the Implementation status).
 
 **Bound Companion** (Marigia's vestige)

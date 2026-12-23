@@ -243,6 +243,9 @@ export function registerResonanceAutomation(record) {
   const subjectOf = data => data?.subject;
   const configFor = activity => activity?.type === 'attack' ? assignmentFor(activity.item, activity.id) : null;
 
+  // Where the chain can't go inside the damage roll: internal Roll caches were checked on Foundry 14 + dnd5e 6.0.x only.
+  const inlineSupported = () => game.release?.generation === 14 && isSupportedSystemVersion(game.system?.version);
+
   // 'separate' mode: this attack's own dice aren't doubled on a critical hit (as the macro did).
   Hooks.on('dnd5e.preRollDamage', (config) => {
     const activity = subjectOf(config);
@@ -250,6 +253,17 @@ export function registerResonanceAutomation(record) {
     if (assignment?.mode !== 'separate') return;
     config.isCritical = false;
     for (const part of config.rolls ?? []) { part.options ??= {}; part.options.isCritical = false; }
+  });
+
+  // The same, for each damage part just before its roll is built. The dialog's Critical Hit button sets isCritical
+  // again after preRollDamage, so the rule has to hold here too. When an inline assignment falls back to a separate
+  // card, only the weapon's own dice (dnd5e marks that part `base`) lose the doubling; a smite keeps its own.
+  Hooks.on('dnd5e.postBuildDamageRollConfig', (process, part) => {
+    const assignment = configFor(subjectOf(process));
+    if (!assignment) return;
+    if (assignment.mode !== 'separate' && (inlineSupported() || !part?.base)) return;
+    part.options ??= {};
+    part.options.isCritical = false;
   });
 
   const separate = (activity, rolls, assignment, data, reason) => {
@@ -268,8 +282,7 @@ export function registerResonanceAutomation(record) {
     if (!config) return;
     const item = activity.item;
     if (config.mode === 'separate') return separate(activity, rolls, config, data, 'separate');
-    // Inline: internal Roll caches were checked on Foundry 14 + dnd5e 6.0.x only; elsewhere use the separate card.
-    if (game.release?.generation !== 14 || !isSupportedSystemVersion(game.system?.version)) return separate(activity, rolls, config, data, 'untested-version');
+    if (!inlineSupported()) return separate(activity, rolls, config, data, 'untested-version');
     try {
       const result = injectResonance(rolls, config);
       if (result.status === 'applied') {
